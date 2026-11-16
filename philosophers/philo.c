@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:08:27 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/10 18:17:25 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/11 02:14:29 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,13 @@
 
 int	situ_end(t_philo *philo)
 {
-	pthread_mutex_lock(&philo->data->mutex_die);
+	pthread_mutex_lock(&philo->data->mutex_end);
 	if (philo->data->if_end == 1 || philo->data->if_end == 2)
 	{
-		pthread_mutex_unlock(&philo->data->mutex_die);
+		pthread_mutex_unlock(&philo->data->mutex_end);
 		return (1);
 	}
-	pthread_mutex_unlock(&philo->data->mutex_die);
+	pthread_mutex_unlock(&philo->data->mutex_end);
 	return (0);
 }
 
@@ -84,7 +84,6 @@ void	take_forks(t_philo *philo, int	def_left)
 
 void	*routine(void *ptr)
 {
-	int	i;
 	int	def_left;
 	t_philo	*philo;
 
@@ -93,16 +92,23 @@ void	*routine(void *ptr)
 		def_left = philo->data->nb_philo - 1;
 	else
 		def_left = philo->id - 2;
-	if (philo->how_eat == philo->data->must_eat)
-		return (0);
 	while (situ_end(philo) != 1)
 	{
+		pthread_mutex_lock(&philo->data->mutex_end);
+		if (philo->how_eat == philo->data->must_eat)
+		{
+			pthread_mutex_unlock(&philo->data->mutex_end);
+			return (0);
+		}
+		pthread_mutex_unlock(&philo->data->mutex_end);
 		take_forks(philo, def_left);
 		pthread_mutex_lock(&philo->mutex);
 		philo->last_meal = get_ms();
 		pthread_mutex_unlock(&philo->mutex);
 		start_eat(philo);
+		pthread_mutex_lock(&philo->data->mutex_end);
 		philo->how_eat++;
+		pthread_mutex_unlock(&philo->data->mutex_end);
 		pthread_mutex_unlock(&philo->data->fork[def_left]);
 		pthread_mutex_unlock(&philo->data->fork[philo->id-1]);
 		if (start_sleep(philo) == 1)

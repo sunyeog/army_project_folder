@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:07:50 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/10 18:57:51 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/13 17:04:30 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void	set_mutex(t_philo *philo)
 		philo[i].last_meal = philo[i].data->start_time;
 		i++;
 	}
-	pthread_mutex_init(&philo->data->mutex_die, NULL);
+	pthread_mutex_init(&philo->data->mutex_end, NULL);
 }
 
 
@@ -68,36 +68,51 @@ void	set_mutex(t_philo *philo)
 void	monitoring(t_philo *philo, t_data *data)
 {
 	int	i;
+	int	flag;
 
 	while(1)
 	{
 		i = 0;
+		while(i < philo->data->nb_philo)
+		{
+			pthread_mutex_lock(&data->mutex_end);
+			if (philo[i].how_eat != philo->data->must_eat)
+			{
+				pthread_mutex_unlock(&data->mutex_end);
+				break ;
+			}
+			pthread_mutex_unlock(&data->mutex_end);
+			i++;
+		}//이거 여기에서 must조건 컷할수 있지 않을까
+		if (i == data->nb_philo)
+		{
+			pthread_mutex_lock(&data->mutex_end);
+			data->if_end = 2;
+			pthread_mutex_unlock(&data->mutex_end);
+			return ;
+		}
+		i = 0;
 		while (i < philo->data->nb_philo)
 		{
-			while(i < philo->data->nb_philo)
+			flag = 0;
+			pthread_mutex_lock(&philo[i].mutex);
+			pthread_mutex_lock(&data->mutex_end);
+			if (philo[i].how_eat != philo->data->must_eat)
 			{
-				if (philo[i].how_eat != philo->data->must_eat)
-					break ;
-				i++;
-				if (i > data->nb_philo)
+				pthread_mutex_unlock(&data->mutex_end);
+				flag = 1;
+				if(get_ms() - philo[i].last_meal > data->time_die)
 				{
-					pthread_mutex_lock(&data->mutex_die);
-					data->if_end = 2;
-					pthread_mutex_unlock(&data->mutex_die);
+					pthread_mutex_lock(&data->mutex_end);
+					data->if_end = 1;
+					pthread_mutex_unlock(&data->mutex_end);
+					pthread_mutex_unlock(&philo[i].mutex);
+					printf("%lld %d died\n", get_ms() - data->start_time, i + 1);
 					return ;
 				}
-				i++;
-			}//이거 여기에서 must조건 컷할수 있지 않을까
-			pthread_mutex_lock(&philo[i].mutex);
-			if (get_ms() - philo[i].last_meal > data->time_die)
-			{
-				pthread_mutex_lock(&data->mutex_die);
-				data->if_end = 1;
-				pthread_mutex_unlock(&data->mutex_die);
-				pthread_mutex_unlock(&philo[i].mutex);
-				printf("%lld %d died\n", get_ms() - data->start_time, i + 1);
-				return ;
 			}
+			if (flag == 0)
+				pthread_mutex_unlock(&data->mutex_end);
 			pthread_mutex_unlock(&philo[i].mutex);
 			i++;
 			usleep(5);
@@ -146,7 +161,7 @@ void	mutex_destroy(t_philo *philo)
 		pthread_mutex_destroy(&philo[i].mutex);
 		i++;
 	}
-	pthread_mutex_destroy(&philo->data->mutex_die);
+	pthread_mutex_destroy(&philo->data->mutex_end);
 }
 
 void end_philo(t_philo *philo, t_data *data)
