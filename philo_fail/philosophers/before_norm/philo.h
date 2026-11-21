@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:08:14 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/11 02:18:24 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/19 11:12:46 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_data
 	int				if_end;
 	pthread_mutex_t	*fork;
 	pthread_mutex_t	mutex_end;
+	pthread_mutex_t	mutex_prt;
 }	t_data;
 
 typedef struct s_philo

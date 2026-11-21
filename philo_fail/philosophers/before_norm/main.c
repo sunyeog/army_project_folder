@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:07:50 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/13 17:04:30 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/18 23:20:45 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ void	set_mutex(t_philo *philo)
 		i++;
 	}
 	pthread_mutex_init(&philo->data->mutex_end, NULL);
+	pthread_mutex_init(&philo->data->mutex_prt, NULL);
 }
 
 
@@ -96,6 +97,7 @@ void	monitoring(t_philo *philo, t_data *data)
 		{
 			flag = 0;
 			pthread_mutex_lock(&philo[i].mutex);
+			pthread_mutex_lock(&philo->data->mutex_prt);
 			pthread_mutex_lock(&data->mutex_end);
 			if (philo[i].how_eat != philo->data->must_eat)
 			{
@@ -108,12 +110,14 @@ void	monitoring(t_philo *philo, t_data *data)
 					pthread_mutex_unlock(&data->mutex_end);
 					pthread_mutex_unlock(&philo[i].mutex);
 					printf("%lld %d died\n", get_ms() - data->start_time, i + 1);
+					pthread_mutex_unlock(&philo->data->mutex_prt);
 					return ;
 				}
 			}
 			if (flag == 0)
 				pthread_mutex_unlock(&data->mutex_end);
 			pthread_mutex_unlock(&philo[i].mutex);
+			pthread_mutex_unlock(&philo->data->mutex_prt);
 			i++;
 			usleep(5);
 		}
@@ -162,6 +166,7 @@ void	mutex_destroy(t_philo *philo)
 		i++;
 	}
 	pthread_mutex_destroy(&philo->data->mutex_end);
+	pthread_mutex_destroy(&philo->data->mutex_prt);
 }
 
 void end_philo(t_philo *philo, t_data *data)

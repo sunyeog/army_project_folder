@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:08:00 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/10 17:46:45 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/19 12:48:51 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,9 @@ int check_num(int ac, char **av)
 int parsing(int ac, char **av, t_data *data)
 {
     if (!(ac == 5 || ac == 6))
-        return (-1);
-    if (check_num(ac, av) == -1 || check_range(ac, av, data) == -1)
-        return (-1);
+		return (-1);
+	if (check_num(ac, av) == -1 || check_range(ac, av, data) == -1)
+		return (-1);
 	if (ac == 6)
         data->must_eat = philo_atoi(av[5]);
     else
