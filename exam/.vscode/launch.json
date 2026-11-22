@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/nosunhyeog/army_project_folder/exam/.resources/rank03/level1/filter",
+      "program": "/Users/nosunhyeog/army_project_folder/exam/.resources/rank03/level1/filter/build/Debug/outDebug"
+    }
+  ]
+}
