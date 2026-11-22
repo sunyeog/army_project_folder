@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:10:00 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/19 12:10:00 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/23 05:15:18 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,11 +92,6 @@ void	monitoring(t_philo *philo, t_data *data)
 	}
 }
 
-/*
-** [추가] create가 n번째에서 실패했을 때
-** 1) if_end = 1로 이미 만든 철학자들에게 "끝"을 알림
-** 2) 실제로 만든 0 ~ n-1번만 join (만들지 않은 스레드는 join하지 않음)
-*/
 void	fail_create(t_philo *philo, int n)
 {
 	int	i;

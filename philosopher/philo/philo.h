@@ -6,7 +6,7 @@
 /*   By: sunhnoh <sunhnoh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 00:08:14 by sunhnoh           #+#    #+#             */
-/*   Updated: 2026/11/21 01:08:53 by sunhnoh          ###   ########.fr       */
+/*   Updated: 2026/11/23 05:46:36 by sunhnoh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,19 +59,19 @@ int			parsing(int ac, char **av, t_data *data);
 long long	get_ms(void);
 t_philo		*set_philo(t_data *data);
 int			set_fork(t_data *data);
-int			set_mutex(t_philo *philo);						/* [변경] void -> int */
-void		destroy_forks(t_data *data, int n);				/* [추가] init.c */
-void		destroy_philo_mutex(t_philo *philo, int n);		/* [추가] init.c */
+int			set_mutex(t_philo *philo);
+void		destroy_forks(t_data *data, int n);
+void		destroy_all_mutex(t_philo *philo, int n);
 int			all_full(t_philo *philo, t_data *data);
 void		print_die(t_philo *philo, t_data *data, int i);
 int			check_die(t_philo *philo, t_data *data, int i);
 void		monitoring(t_philo *philo, t_data *data);
-void		fail_create(t_philo *philo, int n);				/* [추가] monitor.c */
+void		fail_create(t_philo *philo, int n);
 void		exe_pthread(t_philo *philo, void *(*fp)(void *));
 void		fork_destroy(t_data *data);
 void		mutex_destroy(t_philo *philo);
 void		end_philo(t_philo *philo, t_data *data);
-int			fail_init(t_data *data, t_philo *philo);		/* [추가] util.c */
+int			fail_init(t_data *data, t_philo *philo);
 int			situ_end(t_philo *philo);
 void		start_eat(t_philo *philo);
 int			start_sleep(t_philo *philo);
