@@ -1,0 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   util.h                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jeonhan <jeonhan@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/21 14:38:38 by jeonhan           #+#    #+#             */
+/*   Updated: 2026/11/23 17:44:00 by jeonhan          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef UTIL_H
+# define UTIL_H
+
+# include "cub3d_defines.h"
+
+//handle_error.c
+void		print_error(const char *err_msg);
+void		print_system_error(const char *err_msg);
+t_result	fail_with_error(t_bool is_sys_error, char *err_msg);
+
+//free_resource.c
+void		str_arr_free(char **str_arr);
+
+//handle_time.c
+long long	get_time(void);
+t_bool		is_frame_ready(long long last_time);
+
+#endif

@@ -1,0 +1,6 @@
+*.a
+*.d
+*.o
+/cub3D
+/cub3D_bonus
+.*/
